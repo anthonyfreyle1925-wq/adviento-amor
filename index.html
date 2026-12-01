@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25 Días Contigo, Amor • Para Dara Albán</title>
+
+  <!-- Google Fonts: Playfair Display (elegante serif) & Plus Jakarta Sans (limpia y moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: {
+              950: '#2A050D',
+              900: '#3D0814',
+              800: '#5A0F1D',
+              700: '#721426',
+              600: '#8E1B31',
+            },
+            burgundy: {
+              900: '#3A1219',
+              800: '#541C26',
+            },
+            gold: {
+              200: '#FAF0D1',
+              300: '#F3D58D',
+              400: '#E5C062',
+              500: '#D4AF37',
+              600: '#B89124',
+              700: '#947218',
+            },
+            cream: {
+              50: '#FAF3E8',
+              100: '#F3E6D3',
+              200: '#E8D3B5',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --wine-dark: #3D0814;
+      --wine-mid: #5A0F1D;
+      --gold-main: #D4AF37;
+      --gold-light: #F3D58D;
+      --cream-card: #FAF3E8;
+      --text-burgundy: #3A1219;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(165deg, #5A0F1D 0%, #4A0B17 45%, #3D0814 100%);
+      color: #FAF3E8;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Canvas de fondo: copos de nieve y destellos dorados */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Canvas de confeti dorado para celebraciones */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Animación shake al tocar una casilla bloqueada */
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-1deg); }
+      40% { transform: translateX(6px) rotate(1deg); }
+      60% { transform: translateX(-4px) rotate(-0.5deg); }
+      80% { transform: translateX(4px) rotate(0.5deg); }
+    }
+    .animate-shake {
+      animation: cardShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Pulso dorado suave para el día disponible hoy */
+    @keyframes goldPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5), 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0), 0 12px 30px -5px rgba(243, 213, 141, 0.35);
+      }
+    }
+    .pulse-available {
+      animation: goldPulse 2.4s infinite;
+    }
+
+    /* Brillo metálico sutil para días destacados (10 y 25) */
+    .shimmer-gold {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-gold::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 42%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(243, 213, 141, 0) 0%,
+        rgba(243, 213, 141, 0.2) 50%,
+        rgba(243, 213, 141, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerMove 5.5s infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerMove {
+      0% { left: -65%; }
+      35%, 100% { left: 135%; }
+    }
+
+    /* Entrada suave del modal */
+    @keyframes modalIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-enter {
+      animation: modalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Marco estilo Polaroid elegante */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 10px 10px 30px 10px;
+      border-radius: 6px;
+      box-shadow: 0 14px 30px rgba(58, 18, 25, 0.2);
+      transform: rotate(-1deg);
+      transition: transform 0.3s ease;
+    }
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    /* Cupón estilo boleto/ticket con muescas laterales */
+    .ticket-coupon {
+      position: relative;
+      background: linear-gradient(135deg, #FFFDF8 0%, #F3E6D3 100%);
+      border: 2px dashed #D4AF37;
+      border-radius: 16px;
+    }
+    .ticket-coupon::before,
+    .ticket-coupon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      background: #FAF3E8;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      border: 2px solid #D4AF37;
+    }
+    .ticket-coupon::before {
+      left: -13px;
+      border-left-color: transparent;
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+    }
+    .ticket-coupon::after {
+      right: -13px;
+      border-right-color: transparent;
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+    }
+
+    /* Sello de CANJEADO ❤️ */
+    .redeemed-stamp {
+      border: 2.5px solid #5A0F1D;
+      color: #5A0F1D;
+      transform: rotate(-7deg);
+      letter-spacing: 0.1em;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 2px rgba(90, 15, 29, 0.12);
+    }
+
+    /* Scrollbar discreto dentro del modal */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: rgba(58, 18, 25, 0.06);
+      border-radius: 999px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.55);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-cream-50">
+
+  <!-- Fondo de nieve y destellos dorados -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <!-- Confeti dorado para momentos especiales -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Barra fija superior de Modo Prueba (oculta por defecto) -->
+  <div id="testModeBar" class="hidden fixed top-0 inset-x-0 z-50 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600 text-burgundy-900 shadow-xl border-b border-gold-200/80">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-wine-900 text-gold-300 text-xs">🔑</span>
+        <span>MODO PRUEBA ACTIVO (todos los días desbloqueados)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnResetProgress" type="button" class="px-3 py-1.5 rounded-full bg-wine-900/15 hover:bg-wine-900/25 text-burgundy-900 transition cursor-pointer">
+          Reiniciar Progreso
+        </button>
+        <button id="btnExitTestMode" type="button" class="px-3.5 py-1.5 rounded-full bg-wine-900 text-gold-200 hover:bg-wine-800 transition cursor-pointer shadow-sm">
+          Volver a Modo Real
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div id="mainWrapper" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 transition-all duration-300">
+
+    <!-- Encabezado -->
+    <header class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-wine-950/60 border border-gold-500/45 text-gold-300 text-xs sm:text-sm tracking-widest uppercase mb-5 shadow-md backdrop-blur-sm">
+        <span>✨</span>
+        <span>Calendario de Adviento • Diciembre 2026</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-cream-50 via-gold-300 to-gold-500 drop-shadow-sm leading-tight">
+        25 Días Contigo, Amor
+      </h1>
+
+      <p class="mt-3 text-cream-100/90 text-sm sm:text-base font-light tracking-wide">
+        Dedicado con todo mi corazón a <span class="font-semibold text-gold-300">Dara Albán</span> • Nuestra primera Navidad oficial juntos
+      </p>
+
+      <!-- Barra de progreso y contador en tiempo real -->
+      <div class="mt-7 bg-wine-950/55 backdrop-blur-md border border-gold-500/35 rounded-2xl p-4 sm:p-5 shadow-xl max-w-xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm mb-2.5">
+          <span id="openedCounter" class="font-semibold text-gold-300 flex items-center justify-center sm:justify-start gap-1.5">
+            <span>🎁</span> <span>0 / 25 recuerdos descubiertos</span>
+          </span>
+          <span id="nextUnlockTimer" class="text-cream-100/90 font-light">
+            Calculando próximo desbloqueo...
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-wine-950/90 rounded-full overflow-hidden border border-gold-500/25">
+          <div id="progressFill" class="h-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-200 rounded-full transition-all duration-700" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cuadrícula de los 25 sobres/casillas -->
+    <main>
+      <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-5">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </main>
+
+    <!-- Footer discreto con llave secreta para Modo Prueba -->
+    <footer class="mt-16 pt-8 border-t border-gold-500/20 text-center">
+      <p class="font-serif italic text-lg text-gold-300/90 mb-2">
+        “Bajo las estrellas de Punta Sal comenzó nuestro para siempre.”
+      </p>
+      <div class="flex items-center justify-center gap-2 text-xs text-cream-100/65">
+        <span>Hecho con amor por Anthony • 10.02.2026</span>
+        <button
+          id="btnOpenPinModal"
+          type="button"
+          title="Modo Prueba"
+          aria-label="Abrir modo prueba con clave"
+          class="inline-flex items-center justify-center w-7 h-7 rounded-full text-gold-400/55 hover:text-gold-300 hover:bg-wine-800/70 transition cursor-pointer"
+        >
+          🔑
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Aviso flotante elegante (Toast) -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div class="bg-wine-950/95 border border-gold-400/70 text-cream-50 px-5 py-3.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-start gap-3">
+      <span id="toastIcon" class="text-xl leading-none mt-0.5">🔒</span>
+      <div class="text-sm leading-snug">
+        <p id="toastTitle" class="font-semibold text-gold-300"></p>
+        <p id="toastSub" class="text-cream-100/85 text-xs mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Carta / Recuerdo del Día -->
+  <div id="dayModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-wine-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-enter relative w-full max-w-xl max-h-[90vh] overflow-y-auto modal-scroll bg-cream-50 text-burgundy-900 rounded-3xl border-2 border-gold-500 shadow-2xl">
+      <!-- Borde decorativo superior -->
+      <div class="h-2 w-full bg-gradient-to-r from-wine-900 via-gold-500 to-wine-900"></div>
+
+      <!-- Botón cerrar -->
+      <button id="btnCloseModal" type="button" aria-label="Cerrar" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-burgundy-900/10 hover:bg-burgundy-900/20 text-burgundy-900 flex items-center justify-center transition cursor-pointer font-bold">
+        ✕
+      </button>
+
+      <div class="p-6 sm:p-8">
+        <!-- Etiquetas de día y tipo -->
+        <div class="flex flex-wrap items-center gap-2 mb-3 pr-9">
+          <span id="modalDayTag" class="px-3 py-1 rounded-full bg-wine-800 text-gold-200 text-xs font-semibold tracking-wider uppercase">
+            Día 1 • Diciembre
+          </span>
+          <span id="modalTypeTag" class="px-3 py-1 rounded-full bg-gold-500/20 text-burgundy-900 border border-gold-500/45 text-xs font-semibold">
+            💌 Carta
+          </span>
+        </div>
+
+        <h2 id="modalHeading" class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900 leading-tight mb-5">
+          Título del día
+        </h2>
+
+        <!-- Marco Polaroid (para fotos/diaX.jpg) -->
+        <div id="polaroidWrapper" class="mb-6 flex justify-center">
+          <div class="polaroid-frame w-full max-w-sm">
+            <div id="polaroidMedia" class="relative w-full aspect-[4/3] bg-cream-100 rounded-sm overflow-hidden flex items-center justify-center">
+              <!-- Imagen o recuadro punteado en Modo Prueba -->
+            </div>
+            <p id="polaroidCaption" class="font-serif italic text-center text-burgundy-800 text-base sm:text-lg mt-2.5 leading-tight"></p>
+          </div>
+        </div>
+
+        <!-- Texto de la carta -->
+        <div id="modalParagraphs" class="space-y-3.5 text-burgundy-900/90 text-[15px] sm:text-base leading-relaxed"></div>
+
+        <!-- Cupón Canjeable (si corresponde al día) -->
+        <div id="couponSection" class="hidden mt-6">
+          <div class="ticket-coupon p-5 sm:p-6 shadow-md">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p id="couponCodeLabel" class="text-[11px] uppercase tracking-widest text-gold-700 font-bold">
+                  CUPÓN OFICIAL • AMOR-01
+                </p>
+                <h3 id="couponTitle" class="font-serif text-2xl font-bold text-burgundy-900 mt-0.5"></h3>
+              </div>
+              <div id="couponRedeemedStamp" class="hidden redeemed-stamp px-2.5 py-1 rounded text-[11px] shrink-0">
+                CANJEADO ❤️
+              </div>
+            </div>
+            <p id="couponDescription" class="text-xs sm:text-sm text-burgundy-800 mt-2 leading-relaxed"></p>
+
+            <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+              <a id="btnWhatsappRedeem" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-wine-800 hover:bg-wine-700 text-gold-200 font-semibold text-sm text-center shadow transition">
+                Canjear por WhatsApp 💬
+              </a>
+              <button id="btnMarkRedeemed" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-burgundy-900 border border-gold-600/45 font-semibold text-sm transition cursor-pointer">
+                Marcar como canjeado ❤️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de canción (Día 22: Fruta Fresca) -->
+        <div id="songSection" class="hidden mt-6">
+          <a id="btnSongYoutube" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-wine-900 to-wine-800 text-cream-50 border border-gold-500/60 shadow-lg hover:scale-[1.01] transition">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-300/50 flex items-center justify-center text-lg">🎶</span>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-gold-300 font-semibold">Nuestra Canción de Boda</p>
+                <p class="font-serif text-lg font-bold text-cream-50">Fruta Fresca — Carlos Vives</p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-gold-500 text-burgundy-900 text-xs font-bold shrink-0">
+              Escuchar ▶
+            </span>
+          </a>
+        </div>
+
+        <!-- Pie del modal -->
+        <div class="mt-7 pt-4 border-t border-burgundy-900/10 flex items-center justify-between gap-2">
+          <span class="font-serif italic text-burgundy-800 text-base">Con todo mi amor, Anthony ❤️</span>
+          <button id="btnModalDone" type="button" class="px-5 py-2 rounded-full bg-wine-800 hover:bg-wine-700 text-cream-50 text-sm font-medium transition cursor-pointer shadow-sm">
+            Cerrar recuerdo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Secreto de Clave para Modo Prueba -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-wine-950/85 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="modal-enter w-full max-w-sm bg-wine-900 border border-gold-500/60 rounded-3xl p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-gold-500/15 border border-gold-300/45 flex items-center justify-center text-2xl mx-auto mb-3">
+        🔑
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-gold-300">Modo Prueba Secreto</h3>
+      <p class="text-xs text-cream-100/80 mt-1 mb-4">
+        Ingresa la clave para previsualizar los 25 días y verificar las fotos.
+      </p>
+      <form id="pinForm" class="space-y-3">
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="••••"
+          autocomplete="off"
+          class="w-full text-center tracking-[0.5em] text-xl font-bold py-2.5 px-4 rounded-xl bg-wine-950/85 border border-gold-500/45 text-gold-200 focus:outline-none focus:border-gold-300"
+        />
+        <p id="pinError" class="hidden text-xs text-red-300 font-medium">Clave incorrecta. Intenta nuevamente.</p>
+        <div class="flex gap-2 pt-1">
+          <button id="btnCancelPin" type="button" class="flex-1 py-2.5 rounded-xl bg-wine-950/60 hover:bg-wine-950 text-cream-100/80 text-sm transition cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-burgundy-900 font-bold text-sm transition cursor-pointer shadow">
+            Activar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. CONFIGURACIÓN GENERAL Y CONTENIDO DE LOS 25 DÍAS
+     * Todas las fotos se buscan automáticamente como fotos/dia1.jpg ... fotos/dia25.jpg
+     *************************************************************************/
+    const YEAR = 2026;
+    const MONTH_DEC = 11; // 11 = Diciembre en JavaScript
+    const SECRET_PIN = "1002";
+
+    const STORAGE_KEYS = {
+      OPENED: "dara_25dias_2026_opened",
+      REDEEMED: "dara_25dias_2026_redeemed"
+    };
+
+    const ADVENT_DAYS = [
+      {
+        day: 1,
+        title: "¡Empieza nuestra cuenta regresiva, amor!",
+        type: "Bienvenida",
+        icon: "💌",
+        photoCaption: "Nuestro primer diciembre oficial",
+        paragraphs: [
+          "¡Bienvenida a diciembre, amor!",
+          "Preparé estos 25 días pensando en ti, para que cada mañana hasta Navidad abras un pedacito de nuestra historia, un recuerdo especial o un cupón hecho a tu medida.",
+          "Gracias por hacer de este 2026 un año inolvidable. ¡A disfrutar nuestra primera Navidad oficial juntos!"
+        ]
+      },
+      {
+        day: 2,
+        title: "De 'jamás estaría contigo' a mi persona favorita",
+        type: "Recuerdo",
+        icon: "✨",
+        photoCaption: "Cuando jurábamos que solo éramos amigos",
+        paragraphs: [
+          "Todavía me da demasiada risa recordar cómo empezó todo trabajando juntos en Farmcorp.",
+          "Nos hicimos tan buenos amigos que hasta decíamos convencidos que jamás estaríamos con el otro... y míranos ahora, completamente enamorados.",
+          "Qué bonito cuando el destino se ríe de nuestros planes y nos regala a nuestra persona favorita."
+        ]
+      },
+      {
+        day: 3,
+        title: "Admiro tu talento y tu luz",
+        type: "Carta",
+        icon: "🌟",
+        photoCaption: "Orgulloso de la mujer brillante que eres",
+        paragraphs: [
+          "Hoy solo quiero recordarte cuánto te admiro, amor.",
+          "Tu maestría en Comunicación Organizacional, lo brillante que eres en tu trabajo en Marketing en Farmcorp y la pasión que le pones a cada idea que tocas me llenan de orgullo.",
+          "Tienes una luz única que ilumina todo a tu alrededor, y qué fortuna la mía poder caminar a tu lado."
+        ]
+      },
+      {
+        day: 4,
+        title: "Antojo italiano a la carta",
+        type: "Cupón #1",
+        icon: "🎟️",
+        photoCaption: "Pasta, pizza y copas de vino contigo",
+        paragraphs: [
+          "Porque sé cuánto disfrutas la comida italiana y lo feliz que me hace verte sonreír en cada bocado, este primer cupón es todo tuyo."
+        ],
+        coupon: {
+          code: "AMOR-ITALIA-01",
+          title: "Cena Italiana a tu Elección 🍝🍷",
+          description: "Vale oficial por una cena de comida italiana donde tú elijas: pasta, pizza, postre y copas de vino, sin prisas y con toda mi atención para ti.",
+          whatsapp: "¡Hola Amor! 🍝🍷 Quiero canjear mi Cupón #1 del Calendario de Adviento: Cena Italiana a mi elección (AMOR-ITALIA-01)."
+        }
+      },
+      {
+        day: 5,
+        title: "Cartagena",
+        type: "Recuerdo",
+        icon: "📸",
+        photoCaption: "Cartagena • Junio 2025",
+        paragraphs: [
+          "Recordar nuestro viaje a Cartagena en junio de 2025 siempre me saca una sonrisa gigante.",
+          "Desde esas calles llenas de color, el calor y las risas interminables, ya se notaba lo increíble que la pasamos viajando juntos por el mundo."
+        ]
+      },
+      {
+        day: 6,
+        title: "Equipo dentro y fuera del gym",
+        type: "Recuerdo",
+        icon: "💪",
+        photoCaption: "Flexionando brazos y pura complicidad",
+        paragraphs: [
+          "Esa foto nuestra en el gimnasio flexionando los brazos es el resumen perfecto de lo que somos: cómplices hasta en el cansancio.",
+          "Amo entrenar contigo, grabar nuestros reels de gym, empujarnos a dar una repetición más y compartir esa disciplina juntos."
+        ]
+      },
+      {
+        day: 7,
+        title: "Ayangue bajo el sol",
+        type: "Recuerdo",
+        icon: "🏖️",
+        photoCaption: "Ayangue • Enero 2026",
+        paragraphs: [
+          "Empezar enero de 2026 escapándonos a la playa en Ayangue fue mágico.",
+          "Entre el mar, el sol y nuestras conversaciones eternas, ya se sentía en el aire que lo nuestro iba muy en serio y que este año nos cambiaría la vida."
+        ]
+      },
+      {
+        day: 8,
+        title: "Misión: acompañarte a la peluquería",
+        type: "Cupón #2",
+        icon: "🎟️",
+        photoCaption: "Paciencia nivel experto y cafecito en mano",
+        paragraphs: [
+          "Porque acompañarte en tus días de consentimiento también es uno de mis planes favoritos."
+        ],
+        coupon: {
+          code: "AMOR-SALON-02",
+          title: "Acompañante VIP de Peluquería 💇‍♀️☕",
+          description: "Vale por acompañarte sin ninguna prisa a tu próxima cita en la peluquería, con paciencia nivel experto, cafecito en mano, cero quejas y mil cumplidos al salir.",
+          whatsapp: "¡Hola Amor! 💇‍♀️☕ Activo mi Cupón #2: Misión acompañarte a la peluquería con paciencia nivel experto y cafecito (AMOR-SALON-02)."
+        }
+      },
+      {
+        day: 9,
+        title: "Las constelaciones de Punta Sal",
+        type: "Recuerdo",
+        icon: "✨",
+        photoCaption: "Cielo estrellado en Perú",
+        paragraphs: [
+          "Cierro los ojos y todavía puedo ver ese cielo nocturno en Punta Sal.",
+          "Íbamos caminando tranquilos, mirando las estrellas y hablando de lo hermosas que se veían las constelaciones... y en ese preciso instante sentí en el pecho que esa era la señal que estaba esperando."
+        ]
+      },
+      {
+        day: 10,
+        title: "10 de febrero: nuestra propuesta 10/10",
+        type: "Hito Especial",
+        icon: "💍",
+        special: true,
+        confetti: true,
+        photoCaption: "10 de febrero de 2026 • Punta Sal, Perú",
+        paragraphs: [
+          "¡Felices 10 meses, amor!",
+          "El 10 de febrero en Perú quedó grabado para siempre en mi corazón: yo llevaba tu anillo de promesa escondido como sorpresa, llegamos al restaurante con música romántica de fondo y copas de vino en la mesa, y ahí te pedí que fueras mi enamorada.",
+          "Dicen que fue una propuesta 10/10, pero lo único verdaderamente perfecto de esa noche fue escuchar tu 'sí'."
+        ]
+      },
+      {
+        day: 11,
+        title: "Mi palabra favorita: Amor",
+        type: "Carta",
+        icon: "❤️",
+        photoCaption: "Decirte 'amor' se siente como hogar",
+        paragraphs: [
+          "Hay palabras que se vuelven costumbre, pero decirte 'amor' cada día se siente como volver a casa.",
+          "Me encanta nuestra complicidad silenciosa, nuestras miradas que lo dicen todo y la paz tan bonita que siento simplemente por tenerte cerca."
+        ]
+      },
+      {
+        day: 12,
+        title: "Pausa y relax para ti",
+        type: "Cupón #3",
+        icon: "🎟️",
+        photoCaption: "Un descanso merecido para mi amor",
+        paragraphs: [
+          "Cuando el cuerpo pida una pausa después de un día pesado, este cupón está listo para ti."
+        ],
+        coupon: {
+          code: "AMOR-RELAX-03",
+          title: "Masaje Relajante Post-Entreno 💆‍♀️✨",
+          description: "Vale por una sesión completa de masaje relajante después de un entrenamiento intenso o de un día largo en la oficina. Música suave y cero apuros.",
+          whatsapp: "¡Hola Amor! 💆‍♀️✨ Quiero canjear mi Cupón #3: Masaje relajante post-entreno o post-oficina (AMOR-RELAX-03)."
+        }
+      },
+      {
+        day: 13,
+        title: "Saludos a Blacky",
+        type: "Detalle",
+        icon: "🐾",
+        photoCaption: "Momentos felices en casa con Blacky",
+        paragraphs: [
+          "Hoy este espacio es para mandar un saludo especial a Blacky y celebrar esos momentos tranquilos y felices compartiendo en casa en Matices.",
+          "Me derrite ver el cariño tan grande que tienes para dar."
+        ]
+      },
+      {
+        day: 14,
+        title: "Nuestra aventura en Cuenca",
+        type: "Recuerdo",
+        icon: "📸",
+        photoCaption: "Cuenca en familia • Octubre 2026",
+        paragraphs: [
+          "Qué recuerdos tan lindos nos dejó nuestro viaje a Cuenca en octubre de 2026 con tu familia.",
+          "Desde los paisajes de Dos Chorreras y la vista de El Turi, hasta las risas de nuestro intento de entrar a Ingapirca y lo especial que fue nuestra cita en el restaurante y rooftop.",
+          "Cada momento contigo se convierte en mi aventura favorita."
+        ]
+      },
+      {
+        day: 15,
+        title: "Creo en todos tus sueños",
+        type: "Carta",
+        icon: "🌟",
+        photoCaption: "Tu fan número uno siempre",
+        paragraphs: [
+          "Quiero que nunca dudes de lo lejos que vas a llegar con los proyectos y emprendimientos que sueñas lanzar algún día, como Dara MakeUp y personal shopping.",
+          "Siempre voy a ser tu fan número uno y tu equipo técnico incondicional para ayudarte a construir tus metas paso a paso."
+        ]
+      },
+      {
+        day: 16,
+        title: "Director de reels oficial",
+        type: "Cupón #4",
+        icon: "🎟️",
+        photoCaption: "Luces, cámara y nuestra dinámica",
+        paragraphs: [
+          "Porque crear contenido contigo es demasiado divertido y nos deja recuerdos para toda la vida."
+        ],
+        coupon: {
+          code: "AMOR-REELS-04",
+          title: "Sesión Completa de Reels 🎬📱",
+          description: "Vale por una sesión completa para grabar reels de viajes, gym o nuestra dinámica en pareja, con tu camarógrafo y editor personal comprometido al 100%.",
+          whatsapp: "¡Hola Amor! 🎬📱 Activo mi Cupón #4: Director de reels oficial al 100% (AMOR-REELS-04)."
+        }
+      },
+      {
+        day: 17,
+        title: "Nuestra cita en Murano",
+        type: "Recuerdo",
+        icon: "🍕",
+        photoCaption: "Pizza en Murano y mil risas",
+        paragraphs: [
+          "Hay citas que se quedan guardadas en un lugar muy especial, y nuestra cita comiendo la pizza de Murano es una de mis favoritas de todas.",
+          "La pizza estaba deliciosa, pero lo que hizo esa noche inolvidable fue nuestra conversación, tus risas y lo feliz que me hace disfrutar comida italiana frente a ti."
+        ]
+      },
+      {
+        day: 18,
+        title: "Salsa y comida italiana",
+        type: "Carta",
+        icon: "💃",
+        photoCaption: "La combinación perfecta",
+        paragraphs: [
+          "Si alguien me preguntara cuál es la fórmula secreta de nuestra relación, diría que es la mezcla perfecta entre tus antojos italianos y mis ganas de sacarte a bailar salsa en la sala.",
+          "Contigo hasta los gustos distintos se combinan en armonía."
+        ]
+      },
+      {
+        day: 19,
+        title: "Corriendo hacia la misma meta",
+        type: "Recuerdo",
+        icon: "🏃‍♂️",
+        photoCaption: "Paso a paso, siempre en equipo",
+        paragraphs: [
+          "Me encanta salir a correr contigo, apoyarnos en cada kilómetro y celebrar cada pequeño avance.",
+          "Así mismo veo nuestra vida juntos: corriendo hacia la misma meta, cuidándonos el ritmo y creciendo en equipo cada día."
+        ]
+      },
+      {
+        day: 20,
+        title: "Escapada sorpresa",
+        type: "Cupón #5",
+        icon: "🎟️",
+        photoCaption: "Maleta lista para una nueva aventura",
+        paragraphs: [
+          "Porque nos merecemos seguir coleccionando rutas, fotos y días inolvidables."
+        ],
+        coupon: {
+          code: "AMOR-VIAJE-05",
+          title: "Paseo o Escapada Sorpresa ✈️🌅",
+          description: "Vale por un día de paseo o una escapada de fin de semana organizada por mí de principio a fin. Tú solo te preocupas de disfrutar.",
+          whatsapp: "¡Hola Amor! ✈️🌅 Quiero canjear mi Cupón #5: Escapada sorpresa organizada de principio a fin (AMOR-VIAJE-05)."
+        }
+      },
+      {
+        day: 21,
+        title: "Gracias por tu familia",
+        type: "Carta",
+        icon: "🏡",
+        photoCaption: "Agradecido por el cariño de los tuyos",
+        paragraphs: [
+          "Hoy quiero darte las gracias por abrirme las puertas de tu familia y hacerme sentir siempre tan bienvenido.",
+          "Compartir momentos tan bonitos con tus papás Audig y Rosa, y con tu hermano Mathias, es uno de los regalos más valiosos que me dio este año."
+        ]
+      },
+      {
+        day: 22,
+        title: "Nuestra canción: Fruta Fresca",
+        type: "Música",
+        icon: "🎶",
+        photoCaption: "El baile que soñamos en nuestra boda",
+        paragraphs: [
+          "Cada vez que suena 'Fruta Fresca' de Carlos Vives, me imagino ese día tan esperado en el que salgamos a la pista a bailar como esposos, celebrando nuestra historia con toda la alegría del mundo.",
+          "Dale play y ensayemos un poquito hoy, amor."
+        ],
+        songUrl: "https://www.youtube.com/results?search_query=Carlos+Vives+Fruta+Fresca"
+      },
+      {
+        day: 23,
+        title: "Comodín: Hoy mandas tú",
+        type: "Cupón #6",
+        icon: "🎟️",
+        photoCaption: "Poder absoluto para mi persona favorita",
+        paragraphs: [
+          "El último cupón del calendario te da control total sobre nuestro próximo plan."
+        ],
+        coupon: {
+          code: "AMOR-COMODIN-06",
+          title: "Comodín Total: Hoy Mandas Tú 👑",
+          description: "Vale comodín para que decidas el plan completo del día: comida, película, salida o descanso total, sin una sola objeción de mi parte.",
+          whatsapp: "¡Hola Amor! 👑 Voy a usar mi Cupón #6: Comodín 'Hoy mandas tú' sin objeciones (AMOR-COMODIN-06)."
+        }
+      },
+      {
+        day: 24,
+        title: "Nuestra primera Nochebuena oficial",
+        type: "Nochebuena",
+        icon: "🎄",
+        photoCaption: "¡Feliz Nochebuena, mi amor!",
+        paragraphs: [
+          "¡Feliz Nochebuena, amor!",
+          "Mirar atrás y ver todo lo que vivimos este 2026 —cada viaje, cada entrenamiento, cada risa y cada conversación— me llena el alma de gratitud.",
+          "Gracias por haber sido mi mejor regalo este año. Que esta noche esté llena de paz, abrazos largos y mucha felicidad."
+        ]
+      },
+      {
+        day: 25,
+        title: "Feliz Navidad, Amor — Nuestro Futuro",
+        type: "Gran Final",
+        icon: "⭐",
+        special: true,
+        isGrandFinale: true,
+        confetti: true,
+        photoCaption: "Para toda la vida, Dara & Anthony 💍",
+        paragraphs: [
+          "¡Feliz Navidad, mi amor!",
+          "Llegamos al día 25 y quise guardar aquí lo más sincero que llevo en el corazón. Si fuera solo por las ganas, me muero por que ya nos casemos; eres la mujer con la que sueño despertar cada mañana y compartir toda mi vida.",
+          "Pero también sé que lo nuestro merece hacerse bien, con bases firmes y responsables. Por eso quiero que tengas la certeza de que cada día me estoy preparando con todo mi esfuerzo, disciplina y corazón para que cuando demos ese gran paso construyamos juntos un matrimonio exitoso, lleno de amor, paz y para toda la vida.",
+          "Gracias por ser mi compañera, mi mejor amiga y el amor de mi vida. Te amo infinitamente.",
+          "— Con todo mi amor, Anthony."
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. ESTADO Y PERSISTENCIA (localStorage)
+     *************************************************************************/
+    let isTestMode = false;
+    let openedDays = loadSet(STORAGE_KEYS.OPENED);
+    let redeemedDays = loadSet(STORAGE_KEYS.REDEEMED);
+    let activeDayItem = null;
+    let toastTimer = null;
+
+    function loadSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveSet(key, setObj) {
+      try {
+        localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+      } catch (e) {
+        // Ignorar si el navegador restringe localStorage
+      }
+    }
+
+    /*************************************************************************
+     * 3. LÓGICA ESTRICTA DE BLOQUEO POR FECHA REAL (DICIEMBRE 2026)
+     *************************************************************************/
+    function getUnlockDate(day) {
+      return new Date(YEAR, MONTH_DEC, day, 0, 0, 0, 0);
+    }
+
+    function isDayUnlocked(day) {
+      if (isTestMode) return true;
+      return new Date() >= getUnlockDate(day);
+    }
+
+    function isDayToday(day) {
+      const now = new Date();
+      return (
+        now.getFullYear() === YEAR &&
+        now.getMonth() === MONTH_DEC &&
+        now.getDate() === day
+      );
+    }
+
+    function formatCountdown(targetDate) {
+      const diff = targetDate.getTime() - Date.now();
+      if (diff <= 0) return "¡Disponible ahora!";
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      if (d > 0) {
+        return `Faltan ${d}d ${h}h ${m}m`;
+      }
+      return `Faltan ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    /*************************************************************************
+     * 4. RENDERIZADO DE LA CUADRÍCULA Y CONTADORES
+     *************************************************************************/
+    const calendarGrid = document.getElementById("calendarGrid");
+    const openedCounter = document.getElementById("openedCounter");
+    const nextUnlockTimer = document.getElementById("nextUnlockTimer");
+    const progressFill = document.getElementById("progressFill");
+
+    function updateHeaderStats() {
+      const count = openedDays.size;
+      openedCounter.innerHTML = `<span>🎁</span> <span>${count} / 25 recuerdos descubiertos</span>`;
+      progressFill.style.width = `${(count / 25) * 100}%`;
+
+      if (isTestMode) {
+        nextUnlockTimer.textContent = "Modo Prueba • 25 días desbloqueados";
+        return;
+      }
+
+      const now = new Date();
+      let nextDay = null;
+      for (let i = 1; i <= 25; i++) {
+        if (now < getUnlockDate(i)) {
+          nextDay = i;
+          break;
+        }
+      }
+
+      if (nextDay === null) {
+        nextUnlockTimer.textContent = "🎄 ¡Todos los recuerdos están desbloqueados!";
+      } else {
+        nextUnlockTimer.textContent = `Día ${nextDay}: ${formatCountdown(getUnlockDate(nextDay))}`;
+      }
+    }
+
+    function renderGrid() {
+      calendarGrid.innerHTML = "";
+
+      ADVENT_DAYS.forEach((item) => {
+        const unlocked = isDayUnlocked(item.day);
+        const opened = openedDays.has(item.day);
+        const today = isDayToday(item.day);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.dataset.day = item.day;
+
+        // Día 25 destacado a ancho completo
+        const layoutClass = item.isGrandFinale
+          ? "col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-5 min-h-[160px] sm:min-h-[175px]"
+          : "min-h-[145px] sm:min-h-[165px]";
+
+        let themeClass = "";
+        if (opened) {
+          themeClass =
+            "bg-gradient-to-br from-cream-50 via-cream-100 to-gold-200/80 text-burgundy-900 border-2 border-gold-500 shadow-lg hover:-translate-y-1";
+        } else if (unlocked) {
+          themeClass =
+            "bg-gradient-to-br from-wine-700 via-wine-800 to-wine-900 text-cream-50 border-2 border-gold-400 hover:-translate-y-1 " +
+            (today ? "pulse-available" : "shadow-xl");
+        } else {
+          themeClass =
+            "bg-wine-950/65 text-cream-100/70 border border-gold-500/25 hover:border-gold-500/50 shadow-md";
+        }
+
+        const shimmerClass = item.special ? "shimmer-gold" : "";
+
+        card.className = `group relative rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left transition-all duration-300 cursor-pointer backdrop-blur-sm ${layoutClass} ${themeClass} ${shimmerClass}`;
+
+        let badgeHtml = "";
+        if (opened) {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold-500/25 text-burgundy-900 border border-gold-600/40 text-[10px] font-bold uppercase tracking-wider">✓ Leído</span>`;
+        } else if (unlocked && today) {
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-gold-300 text-burgundy-900 text-[10px] font-extrabold uppercase tracking-wider shadow-sm">¡Hoy!</span>`;
+        } else if (unlocked) {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/40 text-[10px] font-semibold uppercase tracking-wider">Abrir</span>`;
+        } else {
+          badgeHtml = `<span class="text-gold-400/75 text-sm" aria-label="Bloqueado">🔒</span>`;
+        }
+
+        let specialLabel = "";
+        if (item.day === 10) {
+          specialLabel = `<span class="inline-block text-[10px] font-bold uppercase tracking-widest ${opened ? "text-wine-800" : "text-gold-300"}">★ 10 de Febrero</span>`;
+        } else if (item.day === 25) {
+          specialLabel = `<span class="inline-block text-[11px] font-bold uppercase tracking-widest ${opened ? "text-wine-800" : "text-gold-300"}">🎄 Carta Especial de Navidad</span>`;
+        }
+
+        const numColor = opened
+          ? "text-burgundy-900"
+          : unlocked
+          ? "text-gold-300"
+          : "text-gold-400/55";
+
+        const subHtml = opened
+          ? `<p class="text-xs font-semibold text-burgundy-800 line-clamp-2 leading-snug mt-1">${item.title}</p>`
+          : unlocked
+          ? `<p class="text-xs text-gold-200/90 mt-1">${item.isGrandFinale ? "Toca para abrir tu carta de Navidad" : "Toca para descubrir"}</p>`
+          : `<p class="text-[11px] text-cream-100/45 mt-1">${item.day} de diciembre</p>`;
+
+        card.innerHTML = `
+          <div class="w-full flex items-start justify-between gap-2">
+            <span class="text-lg sm:text-xl ${!unlocked && !opened ? "opacity-55" : ""}">${item.icon}</span>
+            ${badgeHtml}
+          </div>
+          <div class="mt-2">
+            ${specialLabel}
+            <div class="flex items-baseline gap-2">
+              <span class="font-serif text-4xl sm:text-5xl font-bold leading-none ${numColor}">${item.day}</span>
+              ${item.isGrandFinale ? `<span class="font-serif italic text-lg sm:text-2xl ${opened ? "text-wine-800" : "text-gold-200"}">de Diciembre</span>` : ""}
+            </div>
+            ${subHtml}
+          </div>
+        `;
+
+        card.addEventListener("click", () => onCardClick(item, card));
+        calendarGrid.appendChild(card);
+      });
+
+      updateHeaderStats();
+    }
+
+    /*************************************************************************
+     * 5. INTERACCIÓN DE CASILLAS Y TOAST
+     *************************************************************************/
+    function onCardClick(item, cardEl) {
+      if (!isDayUnlocked(item.day)) {
+        cardEl.classList.remove("animate-shake");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("animate-shake");
+
+        showToast(
+          "🔒",
+          `Todavía no, amor ✨ Este recuerdo se desbloquea el ${item.day} de diciembre`,
+          formatCountdown(getUnlockDate(item.day))
+        );
+        return;
+      }
+
+      if (!openedDays.has(item.day)) {
+        openedDays.add(item.day);
+        saveSet(STORAGE_KEYS.OPENED, openedDays);
+        renderGrid();
+      }
+
+      openModal(item);
+    }
+
+    function showToast(icon, title, sub = "") {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastIcon").textContent = icon;
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastSub").textContent = sub;
+
+      box.classList.remove("opacity-0", "translate-y-4");
+      box.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("opacity-0", "translate-y-4");
+        box.classList.remove("opacity-100", "translate-y-0");
+      }, 3600);
+    }
+
+    /*************************************************************************
+     * 6. MODAL DE RECUERDO, POLAROID (fotos/diaX.jpg) Y CUPONES
+     *************************************************************************/
+    const dayModal = document.getElementById("dayModal");
+    const modalDayTag = document.getElementById("modalDayTag");
+    const modalTypeTag = document.getElementById("modalTypeTag");
+    const modalHeading = document.getElementById("modalHeading");
+    const polaroidWrapper = document.getElementById("polaroidWrapper");
+    const polaroidMedia = document.getElementById("polaroidMedia");
+    const polaroidCaption = document.getElementById("polaroidCaption");
+    const modalParagraphs = document.getElementById("modalParagraphs");
+    const couponSection = document.getElementById("couponSection");
+    const couponCodeLabel = document.getElementById("couponCodeLabel");
+    const couponTitle = document.getElementById("couponTitle");
+    const couponDescription = document.getElementById("couponDescription");
+    const couponRedeemedStamp = document.getElementById("couponRedeemedStamp");
+    const btnWhatsappRedeem = document.getElementById("btnWhatsappRedeem");
+    const btnMarkRedeemed = document.getElementById("btnMarkRedeemed");
+    const songSection = document.getElementById("songSection");
+    const btnSongYoutube = document.getElementById("btnSongYoutube");
+
+    function openModal(item) {
+      activeDayItem = item;
+
+      modalDayTag.textContent = `Día ${item.day} • Diciembre`;
+      modalTypeTag.textContent = `${item.icon} ${item.type}`;
+      modalHeading.textContent = item.title;
+
+      // Ruta exacta SIN ceros iniciales: fotos/dia1.jpg ... fotos/dia25.jpg
+      const photoPath = `fotos/dia${item.day}.jpg`;
+      polaroidMedia.innerHTML = "";
+      polaroidWrapper.style.display = "flex";
+      polaroidCaption.textContent = item.photoCaption || `Recuerdo del Día ${item.day}`;
+
+      const img = document.createElement("img");
+      img.src = photoPath;
+      img.alt = item.photoCaption || item.title;
+      img.className = "w-full h-full object-cover";
+
+      img.onerror = () => {
+        if (isTestMode) {
+          // En Modo Prueba: mostrar recuadro punteado dorado de ayuda
+          polaroidMedia.innerHTML = `
+            <div class="w-full h-full border-2 border-dashed border-gold-500 bg-cream-50 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-2xl mb-1.5">📸</span>
+              <p class="text-xs font-semibold text-burgundy-900">Espacio para foto:</p>
+              <p class="text-xs text-burgundy-800 mt-1">
+                guarda tu imagen como <code class="px-1.5 py-0.5 rounded bg-gold-500/20 font-mono font-bold text-wine-900">${photoPath}</code>
+              </p>
+            </div>
+          `;
+        } else {
+          // En Modo Real: ocultar por completo el marco Polaroid
+          polaroidWrapper.style.display = "none";
+        }
+      };
+
+      polaroidMedia.appendChild(img);
+
+      // Párrafos de la carta
+      modalParagraphs.innerHTML = "";
+      item.paragraphs.forEach((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        modalParagraphs.appendChild(p);
+      });
+
+      // Cupón canjeable
+      if (item.coupon) {
+        couponSection.classList.remove("hidden");
+        couponCodeLabel.textContent = `CUPÓN OFICIAL • ${item.coupon.code}`;
+        couponTitle.textContent = item.coupon.title;
+        couponDescription.textContent = item.coupon.description;
+        btnWhatsappRedeem.href = `https://wa.me/?text=${encodeURIComponent(item.coupon.whatsapp)}`;
+        refreshCouponState(item.day);
+      } else {
+        couponSection.classList.add("hidden");
+      }
+
+      // Botón de YouTube para Día 22
+      if (item.songUrl) {
+        songSection.classList.remove("hidden");
+        btnSongYoutube.href = item.songUrl;
+      } else {
+        songSection.classList.add("hidden");
+      }
+
+      dayModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      if (item.confetti) {
+        launchConfetti(90);
+      }
+    }
+
+    function refreshCouponState(day) {
+      const redeemed = redeemedDays.has(day);
+      if (redeemed) {
+        couponRedeemedStamp.classList.remove("hidden");
+        btnMarkRedeemed.textContent = "Canjeado ❤️";
+        btnMarkRedeemed.classList.remove("bg-gold-500/20", "hover:bg-gold-500/30", "text-burgundy-900");
+        btnMarkRedeemed.classList.add("bg-burgundy-900/10", "text-burgundy-900/60");
+      } else {
+        couponRedeemedStamp.classList.add("hidden");
+        btnMarkRedeemed.textContent = "Marcar como canjeado ❤️";
+        btnMarkRedeemed.classList.add("bg-gold-500/20", "hover:bg-gold-500/30", "text-burgundy-900");
+        btnMarkRedeemed.classList.remove("bg-burgundy-900/10", "text-burgundy-900/60");
+      }
+    }
+
+    btnMarkRedeemed.addEventListener("click", () => {
+      if (!activeDayItem || !activeDayItem.coupon) return;
+      if (!redeemedDays.has(activeDayItem.day)) {
+        redeemedDays.add(activeDayItem.day);
+        saveSet(STORAGE_KEYS.REDEEMED, redeemedDays);
+        refreshCouponState(activeDayItem.day);
+        launchConfetti(45);
+        showToast("🎟️", "¡Cupón marcado como canjeado!", "No olvides avisarle a Anthony por WhatsApp.");
+      }
+    });
+
+    function closeModal() {
+      dayModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      activeDayItem = null;
+    }
+
+    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+    document.getElementById("btnModalDone").addEventListener("click", closeModal);
+    dayModal.addEventListener("click", (e) => {
+      if (e.target === dayModal) closeModal();
+    });
+
+    /*************************************************************************
+     * 7. MODO PRUEBA SECRETO (CLAVE: 1002)
+     *************************************************************************/
+    const pinModal = document.getElementById("pinModal");
+    const pinForm = document.getElementById("pinForm");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const testModeBar = document.getElementById("testModeBar");
+    const mainWrapper = document.getElementById("mainWrapper");
+
+    document.getElementById("btnOpenPinModal").addEventListener("click", () => {
+      if (isTestMode) {
+        showToast("🔑", "El Modo Prueba ya está activo", "Usa la barra dorada superior para salir.");
+        return;
+      }
+      pinInput.value = "";
+      pinError.classList.add("hidden");
+      pinModal.classList.remove("hidden");
+      setTimeout(() => pinInput.focus(), 100);
+    });
+
+    document.getElementById("btnCancelPin").addEventListener("click", () => {
+      pinModal.classList.add("hidden");
+    });
+
+    pinModal.addEventListener("click", (e) => {
+      if (e.target === pinModal) pinModal.classList.add("hidden");
+    });
+
+    pinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === SECRET_PIN) {
+        isTestMode = true;
+        pinModal.classList.add("hidden");
+        testModeBar.classList.remove("hidden");
+        mainWrapper.classList.add("pt-24", "sm:pt-20");
+        renderGrid();
+        showToast("🔑", "Modo Prueba activado", "Todos los días están desbloqueados para revisión.");
+      } else {
+        pinError.classList.remove("hidden");
+        pinInput.value = "";
+        pinInput.focus();
+      }
+    });
+
+    document.getElementById("btnExitTestMode").addEventListener("click", () => {
+      isTestMode = false;
+      testModeBar.classList.add("hidden");
+      mainWrapper.classList.remove("pt-24", "sm:pt-20");
+      renderGrid();
+      showToast("📅", "Modo Real activado", "El bloqueo estricto por fecha está activo.");
+    });
+
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      openedDays.clear();
+      redeemedDays.clear();
+      saveSet(STORAGE_KEYS.OPENED, openedDays);
+      saveSet(STORAGE_KEYS.REDEEMED, redeemedDays);
+      renderGrid();
+      showToast("✨", "Progreso reiniciado", "Días abiertos y cupones canjeados se limpiaron.");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!dayModal.classList.contains("hidden")) closeModal();
+        if (!pinModal.classList.contains("hidden")) pinModal.classList.add("hidden");
+      }
+    });
+
+    /*************************************************************************
+     * 8. FONDO ANIMADO: NIEVE Y DESTELLOS DORADOS
+     *************************************************************************/
+    const snowCanvas = document.getElementById("snowCanvas");
+    const snowCtx = snowCanvas.getContext("2d");
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+
+    let flakes = [];
+    let sparkles = [];
+    let confetti = [];
+    let confettiActive = false;
+
+    function resizeCanvases() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    function initParticles() {
+      const flakeCount = Math.min(60, Math.floor(window.innerWidth / 24));
+      const sparkleCount = Math.min(40, Math.floor(window.innerWidth / 32));
+
+      flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        vy: Math.random() * 0.6 + 0.25,
+        vx: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.4 + 0.15
+      }));
+
+      sparkles = Array.from({ length: sparkleCount }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height * 0.8,
+        r: Math.random() * 1.6 + 0.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.008
+      }));
+    }
+
+    function animateSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+      sparkles.forEach((s) => {
+        s.phase += s.speed;
+        const a = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+        snowCtx.beginPath();
+        snowCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(243, 213, 141, ${a})`;
+        snowCtx.fill();
+      });
+
+      flakes.forEach((f) => {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(250, 243, 232, ${f.alpha})`;
+        snowCtx.fill();
+      });
+
+      requestAnimationFrame(animateSnow);
+    }
+
+    function launchConfetti(count = 80) {
+      const palette = ["#D4AF37", "#F3D58D", "#FAF3E8", "#B89124", "#E5C062"];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+          y: -15 - Math.random() * 120,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 4 + 3,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 3.5 + 2.2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.16,
+          life: 1
+        });
+      }
+      if (!confettiActive) {
+        confettiActive = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confetti.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height * 0.78) p.life -= 0.025;
+
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.globalAlpha = Math.max(0, p.life);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      });
+
+      confetti = confetti.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 30);
+
+      if (confetti.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiActive = false;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /*************************************************************************
+     * 9. INICIALIZACIÓN
+     *************************************************************************/
+    window.addEventListener("resize", resizeCanvases);
+
+    window.onload = function () {
+      resizeCanvases();
+      animateSnow();
+      renderGrid();
+      setInterval(updateHeaderStats, 1000);
+    };
+  </script>
+</body>
+</html>
